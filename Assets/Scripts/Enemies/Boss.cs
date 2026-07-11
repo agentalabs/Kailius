@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Boss : MonoBehaviour {
 
@@ -24,9 +22,5 @@ public class Boss : MonoBehaviour {
 			transform.Rotate(0f, 180f, 0f);
 			isFlipped = true;
 		}
-	}
-
-	public bool isFlip() {
-		return this.isFlipped;
 	}
 }

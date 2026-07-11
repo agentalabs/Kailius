@@ -77,7 +77,6 @@ public class Stats : MonoBehaviour {
 
         if (health <= 0) {
             gameObject.GetComponent<Animator>().SetBool("die", true);
-            //gameObject.GetComponentInParent<PlayerController>().destroy();
             gameObject.GetComponentInParent<PlayerController>().isDead();
             camera.SetActive(true);
             stats.SetActive(false);
@@ -135,10 +134,6 @@ public class Stats : MonoBehaviour {
 
     public void takePower(int value) {
         this.power += value;
-    }
-
-    public int getHealth() {
-        return this.health;
     }
 
     public int getPower() {

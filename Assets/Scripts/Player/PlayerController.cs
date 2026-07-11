@@ -134,11 +134,6 @@ public class PlayerController : MonoBehaviour {
         transform.position = GameObject.FindWithTag("ReSpawn").transform.position;
     }
 
-    public void destroy() {
-        Object.Destroy(gameObject, 5.0f);
-        dead = true;
-    }
-
     public bool isDead() {
         return this.dead = true;
     }

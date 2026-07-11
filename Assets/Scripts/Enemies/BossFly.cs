@@ -6,7 +6,6 @@ public class BossFly : StateMachineBehaviour {
 
     public float speed = 2.5f;
     public float attackRange = 3f;
-    public GameObject ballPrefab;
     public float nextAttactTime = 0.3f;
     
     private Transform player;

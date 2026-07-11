@@ -2,14 +2,6 @@
 
 public class PlayerControllerUP : MonoBehaviour {
 
-    public float moveSpeed;
-    public float jumpHeight;
-    public float groundCheckRadius;
-    public Transform groundCheck;
-    public LayerMask whatIsGround;
-    public Vector3 Movimiento;
-    
-    private bool grounded;
     private bool canJump;
     private bool canDoubleJump;
 
