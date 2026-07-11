@@ -38,9 +38,9 @@ public static class BuildTools
         AssetDatabase.SaveAssets();
     }
 
-    // Signing comes from UNITY_KEYSTORE_* env vars. Without them the build is
-    // debug-signed on purpose: the serialized keystore path in ProjectSettings
-    // points at a machine that no longer exists, so it must never be trusted.
+    // Signing comes from UNITY_KEYSTORE_* env vars so credentials never enter
+    // the repository. Without them the build is debug-signed: installable for
+    // verification, rejected by Play upload.
     static void ConfigureSigning()
     {
         string ksPath = Environment.GetEnvironmentVariable("UNITY_KEYSTORE_PATH");
