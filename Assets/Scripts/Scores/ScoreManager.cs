@@ -19,10 +19,10 @@ public class ScoreManager : MonoBehaviour {
             Instance = this;
         }
 
-        this.score = (int)PlayerPrefs.GetInt("Score", 0);
-        this.scoreCoins = (int)PlayerPrefs.GetInt("ScoreCoins", 0);
-        this.scoreGems = (int)PlayerPrefs.GetInt("ScoreGems", 0);
-        this.scoreStars = (int)PlayerPrefs.GetInt("ScoreStars", 0);
+        this.score = SaveData.GetInt(SaveData.ScoreKey);
+        this.scoreCoins = SaveData.GetInt(SaveData.ScoreCoinsKey);
+        this.scoreGems = SaveData.GetInt(SaveData.ScoreGemsKey);
+        this.scoreStars = SaveData.GetInt(SaveData.ScoreStarsKey);
 
        
         Score.text = "" + score.ToString();
@@ -37,25 +37,25 @@ public class ScoreManager : MonoBehaviour {
         textScore.text = "" + score.ToString();
         Score.text = "" + score.ToString();
 
-        PlayerPrefs.SetInt("Score", score);
+        SaveData.SetInt(SaveData.ScoreKey, score);
     }
 
     public void ChangeScoreCoin(int coinValue) {
         scoreCoins += coinValue;
         textCoins.text = "150/" + scoreCoins.ToString();
-        PlayerPrefs.SetInt("ScoreCoins", scoreCoins);
+        SaveData.SetInt(SaveData.ScoreCoinsKey, scoreCoins);
     }
 
     public void ChangeScoreGem(int gemValue) {
         scoreGems += gemValue;
         textGems.text = "60/" + scoreGems.ToString();
-        PlayerPrefs.SetInt("ScoreGems", scoreGems);
+        SaveData.SetInt(SaveData.ScoreGemsKey, scoreGems);
     }
 
     public void ChangeScoreStar(int starsValue) {
         scoreStars += starsValue;
         textStars.text = "3/" + scoreStars.ToString();
-        PlayerPrefs.SetInt("ScoreStars", scoreStars);
+        SaveData.SetInt(SaveData.ScoreStarsKey, scoreStars);
     }
 
     public int getScoreTotal() {

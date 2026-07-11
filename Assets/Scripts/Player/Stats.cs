@@ -62,10 +62,10 @@ public class Stats : MonoBehaviour {
         }
 
         // Cogemos los datos guardados de las otras escenas
-        if ((int)PlayerPrefs.GetInt("AttackDamage", 0) >= 100) {
-            this.attackDamage = (int)PlayerPrefs.GetInt("AttackDamage", 0);
+        if (SaveData.GetInt(SaveData.AttackDamageKey) >= 100) {
+            this.attackDamage = SaveData.GetInt(SaveData.AttackDamageKey);
         }
-        this.defense = (int)PlayerPrefs.GetInt("Defense", 0);
+        this.defense = SaveData.GetInt(SaveData.DefenseKey);
         // Actualiza los contadores
         this.textDamage.text = "+" + attackDamage.ToString();
         this.textDefense.text = "+" + defense.ToString();
@@ -151,7 +151,7 @@ public class Stats : MonoBehaviour {
 
     public void addAttackDamage(int value) {
         this.attackDamage += value;
-        PlayerPrefs.SetInt("AttackDamage", attackDamage);
+        SaveData.SetInt(SaveData.AttackDamageKey, attackDamage);
     }
 
     public int getAttackDamage() {
@@ -160,6 +160,6 @@ public class Stats : MonoBehaviour {
 
     public void addDefense(int value) {
         this.defense += value;
-        PlayerPrefs.SetInt("Defense", defense);
+        SaveData.SetInt(SaveData.DefenseKey, defense);
     }
 }
