@@ -43,12 +43,12 @@ public class PlayerController : MonoBehaviour {
             if (Input.GetKeyDown(KeyCode.Space)) {
                 if(canJump) {
                     CreateDust();
-                    gameObject.GetComponent<Rigidbody2D>().velocity = new Vector2(GetComponent<Rigidbody2D>().velocity.x, jumpHeight);
+                    gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(GetComponent<Rigidbody2D>().linearVelocity.x, jumpHeight);
                     //gameObject.GetComponent<Animator>().SetBool("jumping", true);
                     GetComponentInChildren<PlayerControllerUP>().setJump(false);
                 } else if(canDoubleJump) {
                     CreateDust();
-                    gameObject.GetComponent<Rigidbody2D>().velocity = new Vector2(GetComponent<Rigidbody2D>().velocity.x, jumpHeight);
+                    gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(GetComponent<Rigidbody2D>().linearVelocity.x, jumpHeight);
                     //gameObject.GetComponent<Animator>().SetBool("jumping", true);
                     GetComponentInChildren<PlayerControllerUP>().setDoubleJump(false);
                     canDoubleJump = false;
@@ -58,7 +58,7 @@ public class PlayerController : MonoBehaviour {
 
             if (Input.GetKey(KeyCode.A)) {
                 CreateDust();
-                gameObject.GetComponent<Rigidbody2D>().velocity = new Vector2(-moveSpeed, GetComponent<Rigidbody2D>().velocity.y);
+                gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(-moveSpeed, GetComponent<Rigidbody2D>().linearVelocity.y);
                 gameObject.GetComponent<Animator>().SetBool("moving", true);
                 gameObject.GetComponent<SpriteRenderer>().flipX = true;
                 
@@ -71,7 +71,7 @@ public class PlayerController : MonoBehaviour {
 
             if (Input.GetKey(KeyCode.D)) {
                 CreateDust();
-                gameObject.GetComponent<Rigidbody2D>().velocity = new Vector2(moveSpeed, GetComponent<Rigidbody2D>().velocity.y);
+                gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(moveSpeed, GetComponent<Rigidbody2D>().linearVelocity.y);
                 gameObject.GetComponent<Animator>().SetBool("moving", true);
                 gameObject.GetComponent<SpriteRenderer>().flipX = false;
 

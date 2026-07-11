@@ -35,7 +35,7 @@ public class MoveByTouch : MonoBehaviour {
 
             if (joystick.Horizontal < -0.1) {
                 CreateDust();
-                gameObject.GetComponent<Rigidbody2D>().velocity = new Vector2(-moveSpeed * (-joystick.Horizontal), GetComponent<Rigidbody2D>().velocity.y);
+                gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(-moveSpeed * (-joystick.Horizontal), GetComponent<Rigidbody2D>().linearVelocity.y);
                 gameObject.GetComponent<Animator>().SetBool("moving", true);
                 gameObject.GetComponent<SpriteRenderer>().flipX = true;
 
@@ -49,7 +49,7 @@ public class MoveByTouch : MonoBehaviour {
 
             if (joystick.Horizontal > 0.1) {
                 CreateDust();
-                gameObject.GetComponent<Rigidbody2D>().velocity = new Vector2(moveSpeed * (joystick.Horizontal), GetComponent<Rigidbody2D>().velocity.y);
+                gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(moveSpeed * (joystick.Horizontal), GetComponent<Rigidbody2D>().linearVelocity.y);
                 gameObject.GetComponent<Animator>().SetBool("moving", true);
                 gameObject.GetComponent<SpriteRenderer>().flipX = false;
 
@@ -71,11 +71,11 @@ public class MoveByTouch : MonoBehaviour {
         if (ControlesMoviles.active) {
             if (canJump) {
                 CreateDust();
-                gameObject.GetComponent<Rigidbody2D>().velocity = new Vector2(GetComponent<Rigidbody2D>().velocity.x, jumpHeight);
+                gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(GetComponent<Rigidbody2D>().linearVelocity.x, jumpHeight);
                 GetComponentInChildren<PlayerControllerUP>().setJump(false);
             } else if (canDoubleJump) {
                 CreateDust();
-                gameObject.GetComponent<Rigidbody2D>().velocity = new Vector2(GetComponent<Rigidbody2D>().velocity.x, jumpHeight);
+                gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(GetComponent<Rigidbody2D>().linearVelocity.x, jumpHeight);
                 GetComponentInChildren<PlayerControllerUP>().setDoubleJump(false);
                 canDoubleJump = false;
             }
