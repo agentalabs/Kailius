@@ -1,19 +1,17 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Bow : MonoBehaviour {
 
-    public Transform bow;
-    public Animator animator;
-    public GameObject arrowPrefab;
-    public GameObject sonido;
+    [SerializeField] private Transform bow;
+    [SerializeField] private Animator animator;
+    [SerializeField] private GameObject arrowPrefab;
+    [SerializeField] private GameObject sonido;
 
     // Update is called once per frame
     void Update() {
 
-        if (Input.GetKeyDown(KeyCode.C) && GetComponentInParent<Stats>().power == 4) {
-            GetComponentInParent<Stats>().power = 0;
+        if (Input.GetKeyDown(KeyCode.C) && GetComponentInParent<Stats>().Power == 4) {
+            GetComponentInParent<Stats>().Power = 0;
             Shoot();
         }
         
@@ -33,8 +31,8 @@ public class Bow : MonoBehaviour {
     }
 
     public void AttackButton() {
-        if (GetComponentInParent<Stats>().power == 4) {
-            GetComponentInParent<Stats>().power = 0;
+        if (GetComponentInParent<Stats>().Power == 4) {
+            GetComponentInParent<Stats>().Power = 0;
             Shoot();
         }
     }

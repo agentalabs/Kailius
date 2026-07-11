@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class MageWeapon : MonoBehaviour {
 
-    public GameObject boss;
-    public GameObject ballPrefab;
-    public GameObject sonido;
+    [SerializeField] private GameObject boss;
+    [SerializeField] private GameObject ballPrefab;
+    [SerializeField] private GameObject sonido;
 
     void ShootBall() {
         // Dispara la bola de magia

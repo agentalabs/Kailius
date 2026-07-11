@@ -1,23 +1,21 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
 public class CameraWin : MonoBehaviour {
 
-    public TextMeshProUGUI scoreTotal;
-    public GameObject cameraWin;
-    public GameObject stats;
+    [SerializeField] private TextMeshProUGUI scoreTotal;
+    [SerializeField] private GameObject cameraWin;
+    [SerializeField] private GameObject stats;
 
-    public Image Star1;
-    public Image Star2;
-    public Image Star3;
-    public Sprite Star;
+    [SerializeField] private Image Star1;
+    [SerializeField] private Image Star2;
+    [SerializeField] private Image Star3;
+    [SerializeField] private Sprite Star;
 
-    public GameObject boss;
+    [SerializeField] private GameObject boss;
 
-    public int stars;
+    [SerializeField] private int stars;
     // Start is called before the first frame update
     void Start() {
         
@@ -25,12 +23,12 @@ public class CameraWin : MonoBehaviour {
 
     // Update is called once per frame
     void Update() {
-        if (boss.GetComponent<Enemy>().health <= 0) {
+        if (boss.GetComponent<Enemy>().Health <= 0) {
             cameraWin.SetActive(true);
             stats.SetActive(false);
 
-            scoreTotal.text = "" + ScoreManager.instance.getScoreTotal();
-            stars = ScoreManager.instance.getScoreStars();
+            scoreTotal.text = "" + ScoreManager.Instance.getScoreTotal();
+            stars = ScoreManager.Instance.getScoreStars();
 
             switch (stars) {
                 case 1:

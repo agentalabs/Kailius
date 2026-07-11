@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class MageBall : MonoBehaviour {
 
-    public float speed = 20f;
-    public int damage = 10;
-    public Rigidbody2D rb;
+    [SerializeField] private float speed = 20f;
+    [SerializeField] private int damage = 10;
+    [SerializeField] private Rigidbody2D rb;
 
     private GameObject player;
     private GameObject boss;

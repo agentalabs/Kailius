@@ -1,22 +1,19 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine.UI;
-using UnityEngine;
+﻿using UnityEngine;
 
 
 public class Chest : MonoBehaviour {
-    public GameObject coins;
-    public GameObject gems;
-    public GameObject hearts;
-    public GameObject sword;
-    public GameObject shield;
-    public Sprite openChestSprite;
+    [SerializeField] private GameObject coins;
+    [SerializeField] private GameObject gems;
+    [SerializeField] private GameObject hearts;
+    [SerializeField] private GameObject sword;
+    [SerializeField] private GameObject shield;
+    [SerializeField] private Sprite openChestSprite;
 
-    public int maxCoins = 11;
-    public int maxGems = 6;
-    public int maxHearts = 3;
-    public int maxSwords = 2;
-    public int maxShields = 2;
+    [SerializeField] private int maxCoins = 11;
+    [SerializeField] private int maxGems = 6;
+    [SerializeField] private int maxHearts = 3;
+    [SerializeField] private int maxSwords = 2;
+    [SerializeField] private int maxShields = 2;
 
     private bool range = false;
     private bool open = true;

@@ -1,13 +1,11 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class BossWeapon : MonoBehaviour {
-	public int attackDamage = 100;
+	[SerializeField] private int attackDamage = 100;
 
-	public Vector3 attackOffset;
-	public float attackRange = 1f;
-	public LayerMask attackMask;
+	[SerializeField] private Vector3 attackOffset;
+	[SerializeField] private float attackRange = 1f;
+	[SerializeField] private LayerMask attackMask;
 
 	public void Attack() {
 		Vector3 pos = transform.position;

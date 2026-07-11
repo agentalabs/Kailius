@@ -1,20 +1,17 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+﻿using UnityEngine;
 
 public class MoveByTouch : MonoBehaviour {
 
-    public float moveSpeed;
-    public float jumpHeight;
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private float jumpHeight;
 
-    public GameObject row;
-    public GameObject menu;
-    public GameObject stats;
-    public GameObject ControlesMoviles;
+    [SerializeField] private GameObject row;
+    [SerializeField] private GameObject menu;
+    [SerializeField] private GameObject stats;
+    [SerializeField] private GameObject ControlesMoviles;
 
-    public Joystick joystick;
-    public ParticleSystem dust;
+    [SerializeField] private Joystick joystick;
+    [SerializeField] private ParticleSystem dust;
 
     private bool canJump;
     private bool canDoubleJump;
@@ -29,7 +26,7 @@ public class MoveByTouch : MonoBehaviour {
 
     // Update is called once per frame
     void Update() {
-        if (ControlesMoviles.active) {
+        if (ControlesMoviles.activeSelf) {
             canJump = GetComponentInChildren<PlayerControllerUP>().getJump();
             canDoubleJump = GetComponentInChildren<PlayerControllerUP>().getDoubleJump();
 
@@ -68,7 +65,7 @@ public class MoveByTouch : MonoBehaviour {
     }
 
     public void saltar() {
-        if (ControlesMoviles.active) {
+        if (ControlesMoviles.activeSelf) {
             if (canJump) {
                 CreateDust();
                 gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(GetComponent<Rigidbody2D>().linearVelocity.x, jumpHeight);
@@ -83,8 +80,8 @@ public class MoveByTouch : MonoBehaviour {
     }
 
     public void settings() {
-        if (ControlesMoviles.active) {
-            if (!menu.active) {
+        if (ControlesMoviles.activeSelf) {
+            if (!menu.activeSelf) {
                 stats.SetActive(false);
                 menu.SetActive(true);
                 Time.timeScale = 0;
@@ -97,7 +94,7 @@ public class MoveByTouch : MonoBehaviour {
     }
 
     private void OnTriggerEnter2D(Collider2D collision) {
-        if (ControlesMoviles.active) {
+        if (ControlesMoviles.activeSelf) {
             if (collision.gameObject.CompareTag("Chest")) {
                 collision.gameObject.GetComponent<Chest>().openChest();
             }
@@ -105,7 +102,7 @@ public class MoveByTouch : MonoBehaviour {
     }
 
     private void OnTriggerStay2D(Collider2D collision) {
-        if (ControlesMoviles.active) {
+        if (ControlesMoviles.activeSelf) {
             if (collision.gameObject.CompareTag("Instructor")) {
                 collision.gameObject.GetComponent<DialogueManager>().DialogueMobile();
             }

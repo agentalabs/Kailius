@@ -1,10 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class TimeItems : MonoBehaviour {
 
-    public float time;
+    [SerializeField] private float time;
 
     void Start() {
       Destroy(gameObject, time);  

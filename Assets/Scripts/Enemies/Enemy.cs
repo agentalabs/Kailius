@@ -1,23 +1,23 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Enemy : MonoBehaviour {
 
-    public int health = 500;
-    public float timeDestroy = 1.5f;
-    public Animator animator;
-    public GameObject sonidoMuerte;
+    [SerializeField] private int health = 500;
+    [SerializeField] private float timeDestroy = 1.5f;
+    [SerializeField] private Animator animator;
+    [SerializeField] private GameObject sonidoMuerte;
 
-    public GameObject coins;
-    public GameObject hearts;
-    public GameObject sword;
-    public GameObject shield;
+    [SerializeField] private GameObject coins;
+    [SerializeField] private GameObject hearts;
+    [SerializeField] private GameObject sword;
+    [SerializeField] private GameObject shield;
 
-    public int maxCoins = 5;
-    public int maxHearts = 3;
-    public int maxSwords = 2;
-    public int maxShields = 2;
+    [SerializeField] private int maxCoins = 5;
+    [SerializeField] private int maxHearts = 3;
+    [SerializeField] private int maxSwords = 2;
+    [SerializeField] private int maxShields = 2;
+
+    public int Health => health;
 
     public void TakeDamage(int damage) {
         this.health -= damage;
@@ -40,7 +40,7 @@ public class Enemy : MonoBehaviour {
         animator.SetBool("isDead", true);
 
         // Añadir puntuacion 
-        ScoreManager.instance.ChangeScore(100);
+        ScoreManager.Instance.ChangeScore(100);
 
         // Destruir al enemigo
         GetComponent<Collider2D>().enabled = false;

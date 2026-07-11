@@ -1,16 +1,14 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PlayerCombat : MonoBehaviour {
 
-    public Animator animator;
-    public Transform attackPoint;
-    public LayerMask enemyLayers;
-    public GameObject sonido;
+    [SerializeField] private Animator animator;
+    [SerializeField] private Transform attackPoint;
+    [SerializeField] private LayerMask enemyLayers;
+    [SerializeField] private GameObject sonido;
 
-    public float attactRate = 0.6f;
-    public float attackRange = 1f;
+    [SerializeField] private float attactRate = 0.6f;
+    [SerializeField] private float attackRange = 1f;
     private float nextAttactTime = 0.5f;
 
     // Update is called once per frame
@@ -38,7 +36,7 @@ public class PlayerCombat : MonoBehaviour {
         
         // Resta el daño
         foreach(Collider2D enemy in hitEnemies) {
-            enemy.GetComponent<Enemy>().TakeDamage(Stats.instance.getAttackDamage());
+            enemy.GetComponent<Enemy>().TakeDamage(Stats.Instance.getAttackDamage());
 
             if(GetComponent<Stats>().getPower() != 4)
                 GetComponent<Stats>().takePower(1);

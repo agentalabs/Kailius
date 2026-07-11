@@ -1,62 +1,64 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 using TMPro;
 
 public class Stats : MonoBehaviour {
-    
-    public int health = 200;
-    public int power = 0;
-    public int attackDamage = 100;
-    public int defense = 0;
 
-    public GameObject camera;
-    public GameObject stats;
+    [SerializeField] private int health = 200;
+    [SerializeField] private int power = 0;
+    [SerializeField] private int attackDamage = 100;
+    [SerializeField] private int defense = 0;
+
+    [FormerlySerializedAs("camera")] [SerializeField] private GameObject mainCamera;
+    [SerializeField] private GameObject stats;
 
 
-    public Image hearts;
-    public Sprite fullHeart;
-    public Sprite heart190;
-    public Sprite heart180;
-    public Sprite heart170;
-    public Sprite heart160;
-    public Sprite heart150;
-    public Sprite heart140;
-    public Sprite heart130;
-    public Sprite heart120;
-    public Sprite heart110;
-    public Sprite heart100;
-    public Sprite heart90;
-    public Sprite heart80;
-    public Sprite heart70;
-    public Sprite heart60;
-    public Sprite heart50;
-    public Sprite heart40;
-    public Sprite heart30;
-    public Sprite heart20;
-    public Sprite heart10;
-    public Sprite emptyHeart;
+    [SerializeField] private Image hearts;
+    [SerializeField] private Sprite fullHeart;
+    [SerializeField] private Sprite heart190;
+    [SerializeField] private Sprite heart180;
+    [SerializeField] private Sprite heart170;
+    [SerializeField] private Sprite heart160;
+    [SerializeField] private Sprite heart150;
+    [SerializeField] private Sprite heart140;
+    [SerializeField] private Sprite heart130;
+    [SerializeField] private Sprite heart120;
+    [SerializeField] private Sprite heart110;
+    [SerializeField] private Sprite heart100;
+    [SerializeField] private Sprite heart90;
+    [SerializeField] private Sprite heart80;
+    [SerializeField] private Sprite heart70;
+    [SerializeField] private Sprite heart60;
+    [SerializeField] private Sprite heart50;
+    [SerializeField] private Sprite heart40;
+    [SerializeField] private Sprite heart30;
+    [SerializeField] private Sprite heart20;
+    [SerializeField] private Sprite heart10;
+    [SerializeField] private Sprite emptyHeart;
 
-    public Image powers;
-    public Sprite fullPower;
-    public Sprite power75;
-    public Sprite power50;
-    public Sprite power25;
-    public Sprite emptyPower;
+    [SerializeField] private Image powers;
+    [SerializeField] private Sprite fullPower;
+    [SerializeField] private Sprite power75;
+    [SerializeField] private Sprite power50;
+    [SerializeField] private Sprite power25;
+    [SerializeField] private Sprite emptyPower;
 
-    public static Stats instance;
-    public TextMeshProUGUI textDamage;
-    public TextMeshProUGUI textDefense;
-    public GameObject sonidoMuerte;
-    public GameObject sonidoDaño;
+    public static Stats Instance { get; private set; }
+    [SerializeField] private TextMeshProUGUI textDamage;
+    [SerializeField] private TextMeshProUGUI textDefense;
+    [SerializeField] private GameObject sonidoMuerte;
+    [FormerlySerializedAs("sonidoDaño")] [SerializeField] private GameObject sonidoDanio;
 
     private bool once = false;
 
+    public int Health => health;
+    public int Power { get => power; set => power = value; }
+
     // Start is called before the first frame update
     void Start() {
-        if(instance == null) {
-            instance = this;
+        if(Instance == null) {
+            Instance = this;
         }
 
         // Cogemos los datos guardados de las otras escenas
@@ -64,21 +66,21 @@ public class Stats : MonoBehaviour {
             this.attackDamage = (int)PlayerPrefs.GetInt("AttackDamage", 0);
         }
         this.defense = (int)PlayerPrefs.GetInt("Defense", 0);
-        // Actualiza los contadores 
+        // Actualiza los contadores
         this.textDamage.text = "+" + attackDamage.ToString();
         this.textDefense.text = "+" + defense.ToString();
     }
 
     // Update is called once per frame
     void Update() {
-        // Actualiza los contadores 
+        // Actualiza los contadores
         this.textDamage.text = "+" + attackDamage.ToString();
         this.textDefense.text = "+" + defense.ToString();
 
         if (health <= 0) {
             gameObject.GetComponent<Animator>().SetBool("die", true);
-            gameObject.GetComponentInParent<PlayerController>().isDead();
-            camera.SetActive(true);
+            gameObject.GetComponentInParent<PlayerController>().markDead();
+            mainCamera.SetActive(true);
             stats.SetActive(false);
             if (!once) {
                 Instantiate(sonidoMuerte);
@@ -122,10 +124,10 @@ public class Stats : MonoBehaviour {
     }
 
     public void takeDamage(int value) {
-        if((value-defense) > 0) { 
+        if((value-defense) > 0) {
             this.health -= (value-defense);
         }
-        Instantiate(sonidoDaño);
+        Instantiate(sonidoDanio);
     }
 
     public void takeTrueDamage(int value) {

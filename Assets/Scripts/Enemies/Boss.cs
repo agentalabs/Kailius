@@ -2,8 +2,8 @@
 
 public class Boss : MonoBehaviour {
 
-	public Transform player;
-	public bool isFlipped = false;
+	[SerializeField] private Transform player;
+	[SerializeField] private bool isFlipped = false;
 
 	void Update() {
 		this.LookAtPlayer();	

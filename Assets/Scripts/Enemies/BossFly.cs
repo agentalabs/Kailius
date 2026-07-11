@@ -1,12 +1,10 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class BossFly : StateMachineBehaviour {
 
-    public float speed = 2.5f;
-    public float attackRange = 3f;
-    public float nextAttactTime = 0.3f;
+    [SerializeField] private float speed = 2.5f;
+    [SerializeField] private float attackRange = 3f;
+    [SerializeField] private float nextAttactTime = 0.3f;
     
     private Transform player;
     private Rigidbody2D rb;

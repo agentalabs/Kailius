@@ -1,12 +1,10 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class CameraController : MonoBehaviour {
-    public GameObject objetivo;
-    public float Velocidad = 2f;
-    public float ZOriginal = 0;
-    public float smoothRate = 0.3f;
+    [SerializeField] private GameObject objetivo;
+    [SerializeField] private float Velocidad = 2f;
+    [SerializeField] private float ZOriginal = 0;
+    [SerializeField] private float smoothRate = 0.3f;
     private Vector3 velocidadCamara;
 
 

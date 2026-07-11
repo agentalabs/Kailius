@@ -1,13 +1,11 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Patrol : MonoBehaviour {
 
-    public float speed;
-    public float distance;
+    [SerializeField] private float speed;
+    [SerializeField] private float distance;
     private bool movingRight = true;
-    public Transform groundDetection;
+    [SerializeField] private Transform groundDetection;
 
     private void Update() {
 

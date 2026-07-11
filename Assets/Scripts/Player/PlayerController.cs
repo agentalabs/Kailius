@@ -2,14 +2,14 @@
 
 public class PlayerController : MonoBehaviour {
 
-    public float moveSpeed;
-    public float jumpHeight;
-  
-    public GameObject row;
-    public GameObject menu;
-    public GameObject stats;
-    public GameObject controllerMobile;
-    public int damagePatrols = 25;
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private float jumpHeight;
+
+    [SerializeField] private GameObject row;
+    [SerializeField] private GameObject menu;
+    [SerializeField] private GameObject stats;
+    [SerializeField] private GameObject controllerMobile;
+    [SerializeField] private int damagePatrols = 25;
 
     private bool canJump;
     private bool canDoubleJump;
@@ -19,14 +19,14 @@ public class PlayerController : MonoBehaviour {
     private bool dead = false;
     private float attactRate = 0.6f;
     private float nextAttactTime = 0.5f;
-    public ParticleSystem dust;
+    [SerializeField] private ParticleSystem dust;
 
     void Update() {
 
-        if(!dead && !controllerMobile.active) {
+        if(!dead && !controllerMobile.activeSelf) {
 
             if(Input.GetKeyDown(KeyCode.Escape)) {
-                if(!menu.active) {
+                if(!menu.activeSelf) {
                     stats.SetActive(false);
                     menu.SetActive(true);
                     Time.timeScale = 0;
@@ -134,8 +134,8 @@ public class PlayerController : MonoBehaviour {
         transform.position = GameObject.FindWithTag("ReSpawn").transform.position;
     }
 
-    public bool isDead() {
-        return this.dead = true;
+    public void markDead() {
+        dead = true;
     }
 
     void CreateDust() {

@@ -1,16 +1,14 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Star : MonoBehaviour {
-    public int starValue = 1;
-    public int scoreValue = 50;
-    public GameObject sonido;
+    [SerializeField] private int starValue = 1;
+    [SerializeField] private int scoreValue = 50;
+    [SerializeField] private GameObject sonido;
 
     public void OnTriggerEnter2D(Collider2D collision) {
         if (collision.gameObject.CompareTag("Player")) {
-            ScoreManager.instance.ChangeScore(scoreValue);
-            ScoreManager.instance.ChangeScoreStar(starValue);
+            ScoreManager.Instance.ChangeScore(scoreValue);
+            ScoreManager.Instance.ChangeScoreStar(starValue);
             Instantiate(sonido);
         }
     }

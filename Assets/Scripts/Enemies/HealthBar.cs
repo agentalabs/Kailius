@@ -1,22 +1,20 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class HealthBar : MonoBehaviour {
 
-	public Slider slider;
-	public Gradient gradient;
-	public Image fill;
-	public GameObject boss;
-	public int MaxHealth = 4000;
+	[SerializeField] private Slider slider;
+	[SerializeField] private Gradient gradient;
+	[SerializeField] private Image fill;
+	[SerializeField] private GameObject boss;
+	[SerializeField] private int MaxHealth = 4000;
 
 	void Start() {
 		SetMaxHealth(MaxHealth);
 	}
 
 	void Update() {
-		slider.value = boss.GetComponent<Enemy>().health;
+		slider.value = boss.GetComponent<Enemy>().Health;
 		fill.color = fill.color = gradient.Evaluate(slider.normalizedValue);
 	}
 

@@ -5,10 +5,10 @@ using TMPro;
 
 public class DialogueManager : MonoBehaviour {
 
-    public Dialogue dialogue;
-    public GameObject dialoguePanel;
-    public TextMeshProUGUI displayText;
-    public float typingSpeed = 0.05f;
+    [SerializeField] private Dialogue dialogue;
+    [SerializeField] private GameObject dialoguePanel;
+    [SerializeField] private TextMeshProUGUI displayText;
+    [SerializeField] private float typingSpeed = 0.05f;
     //public AudioClip speakSound; 
 
     Queue<string> sentences;

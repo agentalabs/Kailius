@@ -1,15 +1,13 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using TMPro;
 
 public class ScoreManager : MonoBehaviour {
-    public static ScoreManager instance;
-    public TextMeshProUGUI Score;
-    public TextMeshProUGUI textScore;
-    public TextMeshProUGUI textCoins;
-    public TextMeshProUGUI textGems;
-    public TextMeshProUGUI textStars;
+    public static ScoreManager Instance { get; private set; }
+    [SerializeField] private TextMeshProUGUI Score;
+    [SerializeField] private TextMeshProUGUI textScore;
+    [SerializeField] private TextMeshProUGUI textCoins;
+    [SerializeField] private TextMeshProUGUI textGems;
+    [SerializeField] private TextMeshProUGUI textStars;
 
     private int score;
     private int scoreCoins;
@@ -17,8 +15,8 @@ public class ScoreManager : MonoBehaviour {
     private int scoreStars;
 
     void Start() {
-        if(instance == null) {
-            instance = this;
+        if(Instance == null) {
+            Instance = this;
         }
 
         this.score = (int)PlayerPrefs.GetInt("Score", 0);

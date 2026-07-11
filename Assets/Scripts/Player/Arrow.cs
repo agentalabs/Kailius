@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Arrow : MonoBehaviour {
 
-    public float speed = 20f;
-    public int damage = 200;
-    public Rigidbody2D rb;
+    [SerializeField] private float speed = 20f;
+    [SerializeField] private int damage = 200;
+    [SerializeField] private Rigidbody2D rb;
 
     void Start() {
         rb.linearVelocity = transform.right * speed;
@@ -15,7 +15,7 @@ public class Arrow : MonoBehaviour {
         if (collision.gameObject.CompareTag("Enemies") || collision.gameObject.CompareTag("Boss")) {
             Enemy enemy = collision.GetComponent<Enemy>();
             if(enemy != null) {
-                damage = Mathf.FloorToInt(Stats.instance.getAttackDamage() + (0.4f * Stats.instance.getAttackDamage()));
+                damage = Mathf.FloorToInt(Stats.Instance.getAttackDamage() + (0.4f * Stats.Instance.getAttackDamage()));
                 enemy.TakeDamage(damage);
             }
             Destroy(gameObject);
