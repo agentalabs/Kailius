@@ -44131,7 +44131,7 @@ GameObject:
   m_Component:
   - component: {fileID: 570458700}
   - component: {fileID: 570458701}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Point Light 2D
   m_TagString: Untagged
   m_Icon: {fileID: 0}

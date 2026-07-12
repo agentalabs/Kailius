@@ -542,7 +542,7 @@ GameObject:
   m_Component:
   - component: {fileID: 107321583}
   - component: {fileID: 107321582}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Global Light 2D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26970,7 +26970,7 @@ GameObject:
   m_Component:
   - component: {fileID: 233030115}
   - component: {fileID: 233030114}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Point Light 2D (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27272,7 +27272,7 @@ GameObject:
   m_Component:
   - component: {fileID: 344787091}
   - component: {fileID: 344787090}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Point Light 2D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29329,7 +29329,7 @@ GameObject:
   m_Component:
   - component: {fileID: 509388659}
   - component: {fileID: 509388658}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Point Light 2D (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37611,7 +37611,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1385876760}
   - component: {fileID: 1385876759}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Point Light 2D (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39361,7 +39361,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1943892412}
   - component: {fileID: 1943892411}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Point Light 2D (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39971,7 +39971,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2119412609}
   - component: {fileID: 2119412608}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Point Light 2D (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
