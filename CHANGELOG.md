@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [2.1.0] - 2026-07-10
+## [2.1.0] - 2026-07-12
 
 ### Changed
 - Engine upgraded from Unity 2020.1.1f1 to Unity 6000.3.19f1 (LTS), including
@@ -41,6 +41,13 @@ All notable changes to this project are documented here. The format follows
   `render-pipelines.lightweight`) and orphaned render pipeline assets.
 - Dead code: orphaned play-button script, unused fields/methods, per-frame
   destroy scheduling, leftover debug logging.
+
+### Fixed
+- Black screen in every gameplay scene: URP culls `Light2D` objects with the
+  camera culling mask (LWRP did not), and the global lights sat on the
+  `Default` layer that every gameplay camera excludes. The affected lights now
+  live on the `Player` layer, and a new EditMode test fails if an active light
+  in a build scene lands on a camera-culled layer again.
 
 ## [2] - 2020
 
